@@ -141,11 +141,15 @@ fun VoicesScreen(
                 }
             } else if (voices.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.padding(horizontal = 40.dp)
+                    ) {
                         Icon(Icons.Default.Person, contentDescription = null, modifier = Modifier.size(64.dp), tint = textSecondary())
                         Spacer(modifier = Modifier.height(16.dp))
-                        Text(text = emptyTitle, color = textSecondary(), style = MaterialTheme.typography.bodyLarge)
-                        Text(text = emptySubtitle, color = textSecondary(), style = MaterialTheme.typography.bodyMedium)
+                        Text(text = emptyTitle, color = textSecondary(), style = MaterialTheme.typography.bodyLarge, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(text = emptySubtitle, color = textSecondary(), style = MaterialTheme.typography.bodyMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                     }
                 }
             } else {
