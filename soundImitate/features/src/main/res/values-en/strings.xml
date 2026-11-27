@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voices_title">My Voices</string>
+    <string name="voices_search_placeholder">Search voices...</string>
+    <string name="voices_empty_title">No voices yet</string>
+    <string name="voices_empty_subtitle">Tap + to clone a voice</string>
+    <string name="voices_delete_title">Delete Voice</string>
+    <string name="voices_delete_confirm">Are you sure you want to delete \"%1$s\"?</string>
+    <string name="voices_delete">Delete</string>
+    <string name="voices_cancel">Cancel</string>
+    <string name="voices_local_category">Local · %1$s</string>
+    <string name="voices_cloud">Cloud</string>
+    <string name="voices_play">Play</string>
+    <string name="voices_settings">Settings</string>
+    <string name="voices_clone_voice">Clone Voice</string>
+    <string name="voices_delete_desc">Delete</string>
+
+    <string name="speak_title">Text to Speech</string>
+    <string name="speak_selected_voice">Selected Voice</string>
+    <string name="speak_select_voice">Tap to select a voice</string>
+    <string name="speak_select_voice_title">Select Voice</string>
+    <string name="speak_cancel">Cancel</string>
+    <string name="speak_placeholder">Enter text to speak...</string>
+    <string name="speak_generating">Generating...</string>
+    <string name="speak_generate">Generate Speech</string>
+    <string name="speak_generated_audio">Generated Audio</string>
+    <string name="speak_play">Play</string>
+    <string name="speak_download">Download</string>
+
+    <string name="record_title">Record Voice</string>
+    <string name="record_permission_title">Microphone Permission Required</string>
+    <string name="record_permission_text">This app needs access to your microphone to record audio.</string>
+    <string name="record_grant">Grant</string>
+    <string name="record_cancel">Cancel</string>
+    <string name="record_recording_in_progress">Recording...</string>
+    <string name="record_tap_to_record">Tap to Record</string>
+    <string name="record_retake">Retake</string>
+    <string name="record_save">Save</string>
+    <string name="record_or_upload">Or upload audio</string>
+    <string name="record_upload_file">Upload Audio File</string>
+    <string name="record_record_desc">Record</string>
+
+    <string name="clone_title">Clone Voice</string>
+        <string name="clone_transcript_hint">Transcript (optional): what was said</string>
+    <string name="clone_name_placeholder">Enter voice name...</string>
+    <string name="clone_transcript_placeholder">Optional transcript…</string>
+    <string name="clone_next">Next</string>
+    <string name="clone_step2_title">Step 2: Record or Upload Audio</string>
+    <string name="clone_record_voice">Record Voice</string>
+    <string name="clone_upload_audio">Upload Audio</string>
+    <string name="clone_continue">Continue</string>
+    <string name="clone_step3_title">Step 2: Synthesize</string>
+    <string name="clone_step3_hint">Enter the text to speak with your cloned voice</string>
+    <string name="clone_synth_placeholder">Text to synthesize...</string>
+    <string name="clone_no_reference">No reference recorded yet — go to Record, save a take, then return here.</string>
+    <string name="clone_reference_label">Reference: %1$s</string>
+    <string name="clone_finishing">Finishing... %1$d%%</string>
+    <string name="clone_synthesizing">Synthesizing... (this can take a minute on-device)</string>
+    <string name="clone_button">Clone Voice</string>
+    <string name="clone_success_title">Voice Cloned Successfully!</string>
+    <string name="clone_success_button">Go to Voices</string>
+
+    <string name="editor_title">Edit Audio</string>
+    <string name="editor_save">Save</string>
+    <string name="editor_trim">Trim</string>
+    <string name="editor_speed">Speed: %1$.1fx</string>
+    <string name="editor_pitch">Pitch: %1$.1f</string>
+    <string name="editor_apply">Apply Changes</string>
+
+    <string name="player_title">Audio Player</string>
+    <string name="player_back">Back</string>
+    <string name="player_generated_speech">Generated Speech</string>
+    <string name="player_cloned_voice">Cloned Voice</string>
+    <string name="player_speed">Playback Speed</string>
+    <string name="player_previous">Previous</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_play">Play</string>
+    <string name="player_next">Next</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_dark_mode">Dark Mode</string>
+    <string name="settings_audio">Audio</string>
+    <string name="settings_quality">Audio quality</string>
+    <string name="settings_auto_download">Auto-download Models</string>
+    <string name="settings_omnivoice">OmniVoice Model</string>
+    <string name="settings_license_text">OmniVoice weights are licensed CC-BY-NC-4.0: free for non-commercial use, attribution required.</string>
+    <string name="settings_license_accept">I accept the CC-BY-NC-4.0 licence terms</string>
+    <string name="settings_model_not_downloaded">Model not downloaded</string>
+    <string name="settings_model_downloading">Downloading model... %1$d%%</string>
+    <string name="settings_model_ready">Model ready ✅</string>
+    <string name="settings_download_button">Download Model (~650 MB)</string>
+    <string name="settings_installed">Model Installed ✓</string>
+    <string name="settings_downloading_btn">Downloading...</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">SoundImitate v0.1.0</string>
+    <string name="settings_about_text">Offline Voice Cloning &amp; TTS</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_chinese">中文</string>
+    <string name="settings_language_english">English</string>
+    <!-- Settings -->
+    <string name="settings_steps">Sampling steps</string>
+    <string name="settings_steps_desc">More steps = better quality, slower</string>
+    <string name="settings_steps_16">Fast (16 steps)</string>
+    <string name="settings_steps_24">Balanced (24 steps)</string>
+    <string name="settings_steps_32">High quality (32 steps)</string>
+    <string name="settings_quality_low">Low (8 kHz)</string>
+    <string name="settings_quality_standard">Standard (16 kHz)</string>
+    <string name="settings_quality_high">High quality (24 kHz)</string>
+    <string name="settings_quality_note">Display only, not wired into the engine yet</string>
+    <string name="record_name_placeholder">Recording name…</string>
+    <string name="record_name_label">Recording name</string>
+    <string name="record_transcript_placeholder">Transcript (required)…</string>
+    <string name="record_save_hint">Name and transcript are both required. Saved so you can pick it at synthesis time</string>
+    <string name="clone_reference_picker">Select reference voice</string>
+    <string name="clone_no_reference_saved">No saved reference voices yet — record one first</string>
+    <string name="clone_name_cloned_placeholder">Cloned voice name…</string>
+    <string name="clone_step1_title">Step 1: Reference &amp; naming</string>
+    <string name="voices_fab_synthesis">Synthesize</string>
+    <string name="voices_reference_chip">Reference</string>
+    <string name="voices_dropdown_mine">My recordings</string>
+    <string name="voices_dropdown_clones">Cloned voices</string>
+    <string name="voices_empty_mine_title">No recordings yet</string>
+    <string name="voices_empty_clones_title">No cloned voices yet</string>
+    <string name="voices_empty_clones_subtitle">Tap the icon in the lower right to synthesize a voice</string>
+</resources>

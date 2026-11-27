@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Voices -->
+    <string name="voices_title">我的声音</string>
+    <string name="voices_search_placeholder">搜索声音…</string>
+    <string name="voices_empty_title">还没有声音</string>
+    <string name="voices_empty_subtitle">点击 + 克隆一个声音</string>
+    <string name="voices_delete_title">删除声音</string>
+    <string name="voices_delete_confirm">确定要删除“%1$s”吗？</string>
+    <string name="voices_delete">删除</string>
+    <string name="voices_cancel">取消</string>
+    <string name="voices_local_category">本地 · %1$s</string>
+    <string name="voices_cloud">云端</string>
+    <string name="voices_play">播放</string>
+    <string name="voices_settings">设置</string>
+    <string name="voices_clone_voice">克隆声音</string>
+    <string name="voices_delete_desc">删除</string>
+
+    <!-- Speak -->
+    <string name="speak_title">文本转语音</string>
+    <string name="speak_selected_voice">已选声音</string>
+    <string name="speak_select_voice">点击选择声音</string>
+    <string name="speak_select_voice_title">选择声音</string>
+    <string name="speak_cancel">取消</string>
+    <string name="speak_placeholder">输入要朗读的文本…</string>
+    <string name="speak_generating">生成中…</string>
+    <string name="speak_generate">生成语音</string>
+    <string name="speak_generated_audio">生成的音频</string>
+    <string name="speak_play">播放</string>
+    <string name="speak_download">下载</string>
+
+    <!-- Record -->
+    <string name="record_title">录制声音</string>
+    <string name="record_permission_title">需要麦克风权限</string>
+    <string name="record_permission_text">此应用需要麦克风访问权限才能录音。</string>
+    <string name="record_grant">授权</string>
+    <string name="record_cancel">取消</string>
+    <string name="record_recording_in_progress">录音中…</string>
+    <string name="record_tap_to_record">点击录音</string>
+    <string name="record_retake">重录</string>
+    <string name="record_save">保存</string>
+    <string name="record_or_upload">或上传音频</string>
+    <string name="record_upload_file">上传音频文件</string>
+    <string name="record_record_desc">录音</string>
+
+    <!-- Clone -->
+    <string name="clone_title">克隆声音</string>
+        <string name="clone_transcript_hint">转录（选填）：录音时说了什么</string>
+    <string name="clone_name_placeholder">输入声音名称…</string>
+    <string name="clone_transcript_placeholder">输入转录文本（可选）…</string>
+    <string name="clone_next">下一步</string>
+    <string name="clone_step2_title">步骤 2：录制或上传音频</string>
+    <string name="clone_record_voice">录制声音</string>
+    <string name="clone_upload_audio">上传音频</string>
+    <string name="clone_continue">继续</string>
+    <string name="clone_step3_title">步骤 2：合成</string>
+    <string name="clone_step3_hint">输入要用克隆声音朗读的文本</string>
+    <string name="clone_synth_placeholder">要合成的文本…</string>
+    <string name="clone_no_reference">尚未录制参考音频——请先回录音界面保存一条</string>
+    <string name="clone_reference_label">参考：%1$s</string>
+    <string name="clone_finishing">正在完成… %1$d%%</string>
+    <string name="clone_synthesizing">合成中…（在设备上可能需要一分钟）</string>
+    <string name="clone_button">克隆声音</string>
+    <string name="clone_success_title">声音克隆成功！</string>
+    <string name="clone_success_button">前往声音列表</string>
+
+    <!-- Editor -->
+    <string name="editor_title">编辑音频</string>
+    <string name="editor_save">保存</string>
+    <string name="editor_trim">修剪</string>
+    <string name="editor_speed">速度：%1$.1fx</string>
+    <string name="editor_pitch">音调：%1$.1f</string>
+    <string name="editor_apply">应用更改</string>
+
+    <!-- Player -->
+    <string name="player_title">音频播放器</string>
+    <string name="player_back">返回</string>
+    <string name="player_generated_speech">生成的语音</string>
+    <string name="player_cloned_voice">克隆声音</string>
+    <string name="player_speed">播放速度</string>
+    <string name="player_previous">上一首</string>
+    <string name="player_pause">暂停</string>
+    <string name="player_play">播放</string>
+    <string name="player_next">下一首</string>
+
+    <!-- Settings -->
+    <string name="settings_title">设置</string>
+    <string name="settings_appearance">外观</string>
+    <string name="settings_dark_mode">深色模式</string>
+    <string name="settings_audio">音频</string>
+    <string name="settings_quality">音质</string>
+    <string name="settings_auto_download">自动下载模型</string>
+    <string name="settings_omnivoice">OmniVoice 模型</string>
+    <string name="settings_license_text">OmniVoice 权重采用 CC-BY-NC-4.0 许可证：可免费用于非商业用途，需署名。</string>
+    <string name="settings_license_accept">我接受 CC-BY-NC-4.0 许可证条款</string>
+    <string name="settings_model_not_downloaded">未下载模型</string>
+    <string name="settings_model_downloading">正在下载模型… %1$d%%</string>
+    <string name="settings_model_ready">模型已就绪 ✅</string>
+    <string name="settings_download_button">下载模型（约 650 MB）</string>
+    <string name="settings_installed">模型已安装 ✓</string>
+    <string name="settings_downloading_btn">下载中…</string>
+    <string name="settings_about">关于</string>
+    <string name="settings_version">SoundImitate v0.1.0</string>
+    <string name="settings_about_text">离线声音克隆与 TTS</string>
+    <string name="settings_language">界面语言</string>
+    <string name="settings_language_chinese">中文</string>
+    <string name="settings_language_english">English</string>
+    <!-- Settings -->
+    <string name="settings_steps">采样步数</string>
+    <string name="settings_steps_desc">步数越多质量越高，但速度越慢</string>
+    <string name="settings_steps_16">快速（16 步）</string>
+    <string name="settings_steps_24">平衡（24 步）</string>
+    <string name="settings_steps_32">高质量（32 步）</string>
+    <string name="settings_quality_low">低声（8 kHz）</string>
+    <string name="settings_quality_standard">标准（16 kHz）</string>
+    <string name="settings_quality_high">高音质（24 kHz）</string>
+    <string name="settings_quality_note">仅显示，尚未接入引擎参数</string>
+    <string name="record_name_placeholder">录音名称…</string>
+    <string name="record_name_label">录音名称</string>
+    <string name="record_transcript_placeholder">录音转录（必填）…</string>
+    <string name="record_save_hint">名称和转录都必填，保存后可在合成时选取</string>
+    <string name="clone_reference_picker">选择参考声音</string>
+    <string name="clone_no_reference_saved">还没有保存的参考声音——请先录一条</string>
+    <string name="clone_name_cloned_placeholder">克隆的声音名称…</string>
+    <string name="clone_step1_title">步骤 1：参考与命名</string>
+    <string name="voices_fab_synthesis">进入合成</string>
+    <string name="voices_reference_chip">参考录音</string>
+    <string name="voices_dropdown_mine">我的声音</string>
+    <string name="voices_dropdown_clones">克隆的声音</string>
+    <string name="voices_empty_mine_title">还没有录音</string>
+    <string name="voices_empty_clones_title">还没有克隆声音</string>
+    <string name="voices_empty_clones_subtitle">点击右下角的图标合成一个声音</string>
+</resources>
