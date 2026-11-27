@@ -31,3 +31,6 @@ vs_base/
 # Not for upload
 /docs/
 /write_plan.py
+
+# Local screenshots
+snapshot/

@@ -14,6 +14,37 @@ no network access is required after the model is downloaded once.
 - **Model download flow** with CC-BY-NC-4.0 licence acceptance
 - **Sample-step control** (16/24/32) and quality options in Settings
 
+## Screenshots / 截图
+
+<p align="center">
+  <img src="screenshots/01-recordings.jpg" width="31%" alt="Recordings list">
+  <img src="screenshots/02-clones.jpg" width="31%" alt="Cloned voices list">
+  <img src="screenshots/03-record.jpg" width="31%" alt="Record voice">
+</p>
+
+<p align="center">
+  <img src="screenshots/04-clone-step1.jpg" width="31%" alt="Clone step 1">
+  <img src="screenshots/05-clone-step2.jpg" width="31%" alt="Clone step 2 (synthesis)">
+  <img src="screenshots/06-settings-dark.jpg" width="31%" alt="Settings (dark)">
+</p>
+
+<p align="center">
+  <img src="screenshots/07-settings-light.jpg" width="48%" alt="Settings (light)">
+</p>
+
+<table>
+  <tr>
+    <td align="center"><b>Recordings</b><br/>录音列表</td>
+    <td align="center"><b>Cloned voices</b><br/>克隆音频列表</td>
+    <td align="center"><b>Record</b><br/>录音</td>
+  </tr>
+  <tr>
+    <td align="center"><b>Clone step 1</b><br/>选择参考声音、命名</td>
+    <td align="center"><b>Clone step 2</b><br/>合成进度</td>
+    <td align="center"><b>Settings (dark)</b><br/>设置</td>
+  </tr>
+</table>
+
 ## Tech Stack
 
 - **Kotlin** + **Jetpack Compose** + **Material 3**
