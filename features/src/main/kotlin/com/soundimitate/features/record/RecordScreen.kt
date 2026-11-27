@@ -198,12 +198,26 @@ fun RecordScreen(
             
             Spacer(modifier = Modifier.height(48.dp))
             if (showWaveform || audioPath != null) {
-                GlassCard(modifier = Modifier.fillMaxWidth()) {
+                GlassCard(modifier = Modifier.fillMaxWidth(), onClick = { viewModel.playRecording() }) {
                     Box(modifier = Modifier.fillMaxWidth().height(100.dp).padding(16.dp)) {
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
                             repeat(30) {
                                 Box(
                                     modifier = Modifier.width(3.dp).height((20..80).random().dp).background(textSecondary(), shape = MaterialTheme.shapes.small)
+                                )
+                            }
+                        }
+                        // Center play badge hinting the waveform is clickable
+                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            GlassCard(
+                                modifier = Modifier.size(52.dp),
+                                onClick = { viewModel.playRecording() }
+                            ) {
+                                Icon(
+                                    Icons.Default.PlayArrow,
+                                    contentDescription = stringResource(R.string.record_play_desc),
+                                    tint = textPrimary(),
+                                    modifier = Modifier.size(28.dp)
                                 )
                             }
                         }

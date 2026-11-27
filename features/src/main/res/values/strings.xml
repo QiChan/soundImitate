@@ -42,6 +42,7 @@
     <string name="record_or_upload">或上传音频</string>
     <string name="record_upload_file">上传音频文件</string>
     <string name="record_record_desc">录音</string>
+    <string name="record_play_desc">播放录音</string>
 
     <!-- Clone -->
     <string name="clone_title">克隆声音</string>

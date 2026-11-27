@@ -39,6 +39,7 @@
     <string name="record_or_upload">Or upload audio</string>
     <string name="record_upload_file">Upload Audio File</string>
     <string name="record_record_desc">Record</string>
+    <string name="record_play_desc">Play recording</string>
 
     <string name="clone_title">Clone Voice</string>
         <string name="clone_transcript_hint">Transcript (optional): what was said</string>

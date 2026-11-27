@@ -129,6 +129,16 @@ class RecordViewModel(
         }.getOrNull()
     }
 
+    /**
+     * Play back the most recently recorded audio file (from audioPath).
+     */
+    fun playRecording() {
+        val path = _audioPath.value ?: return
+        Logger.i("RecordViewModel.playRecording: path=$path")
+        val result = audioRecorder.playRecording(File(path))
+        result.onFailure { Logger.e("RecordViewModel.playRecording failed: ${it.message}") }
+    }
+
     fun cancelRecording() {
         Logger.i("RecordViewModel.cancelRecording")
         _isRecording.value = false
