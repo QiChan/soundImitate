@@ -1,3 +1,4 @@
+import java.io.File
 plugins {
     alias(libs.plugins.android.app)
     alias(libs.plugins.kotlin.android)
@@ -20,9 +21,25 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        // Release APK for public distribution. Defaults to the standard debug
+        // keystore on this machine; for production releases point
+        // -PreleaseKeystore at your own keystore.
+        create("release") {
+            val storeFilePath =
+                (project.findProperty("releaseKeystore") as String?)
+                    ?: System.getProperty("user.home") + "/.android/debug.keystore"
+            storeFile = File(storeFilePath)
+            storePassword = (project.findProperty("releaseKeystorePassword") as String?) ?: "android"
+            keyAlias = (project.findProperty("releaseKeyAlias") as String?) ?: "androiddebugkey"
+            keyPassword = (project.findProperty("releaseKeyPassword") as String?) ?: "android"
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
+            signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
