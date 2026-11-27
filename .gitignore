@@ -1,8 +1,33 @@
+# Gradle build outputs
+**/build/
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Gradle
+.gradle/
+gradle/wrapper/gradle-wrapper.jar.lock
+
+# Local properties
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# OS
+.DS_Store
+
+# Kotlin build caches
+.kotlin/
+
 # Local reference (VoiceStudio clone) — not part of this repo
 vs_base/
 
 # Not for upload
 /docs/
 /write_plan.py
-
-.DS_Store

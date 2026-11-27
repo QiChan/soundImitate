@@ -27,7 +27,6 @@ no network access is required after the model is downloaded once.
 ## Project Structure
 
 ```
-soundImitate/
 ├── app/                        # Main application module
 │   └── src/main/jniLibs/       # Native .so (arm64-v8a, x86_64), committed
 ├── core/
@@ -47,7 +46,6 @@ soundImitate/
 └── native/
     └── omnivoice/             # OmniVoice C++/ggml source, JNI layer
 ```
-
 ## Getting Started
 
 ### Prerequisites
