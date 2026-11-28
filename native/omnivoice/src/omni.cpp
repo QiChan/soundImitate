@@ -26,7 +26,7 @@ extern "C" JNIEXPORT jfloatArray JNICALL Java_com_soundimitate_local_NativeBridg
     std::vector<float> ref(e->GetArrayLength(reference));e->GetFloatArrayRegion(reference,0,ref.size(),ref.data());
     ov_tts_params params{};ov_tts_default_params(&params);params.text=t.chars;params.ref_text=r.chars;
     params.ref_audio_24k=ref.data();params.ref_n_samples=ref.size();params.cancel=Control::cancelled;params.cancel_user_data=&ctl;
-    params.mg_num_step=numSteps>0?numSteps:32;
+    params.mg_num_step=numSteps>0?numSteps:32;params.chunk_duration_sec=0.0f;
     ov_audio audio{};auto status=ov_synthesize(context.get(),&params,&audio);
     jfloatArray result=nullptr;
     if(status==OV_STATUS_OK&&!Control::cancelled(&ctl)){result=e->NewFloatArray(audio.n_samples);e->SetFloatArrayRegion(result,0,audio.n_samples,audio.samples);ctl.progress(1.f);}
@@ -42,7 +42,7 @@ extern "C" JNIEXPORT jfloatArray JNICALL Java_com_soundimitate_local_NativeBridg
     std::unique_ptr<ov_context,decltype(&ov_free)> context(ov_init(&init),ov_free);
     if(!context){fail(e);return nullptr;} ctl.progress(.2f);
     ov_tts_params params{};ov_tts_default_params(&params);params.text=t.chars;params.instruct=i.chars;params.mg_seed=static_cast<uint64_t>(seed);
-    params.mg_num_step=numSteps>0?numSteps:32;
+    params.mg_num_step=numSteps>0?numSteps:32;params.chunk_duration_sec=0.0f;
     params.cancel=Control::cancelled;params.cancel_user_data=&ctl;
     ov_audio audio{};auto status=ov_synthesize(context.get(),&params,&audio);
     jfloatArray result=nullptr;
