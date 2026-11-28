@@ -61,6 +61,8 @@
     <string name="clone_reference_label">参考：%1$s</string>
     <string name="clone_finishing">正在完成… %1$d%%</string>
     <string name="clone_synthesizing">合成中…（在设备上可能需要一分钟）</string>
+    <string name="clone_speed_label">语速（最快约 2.5x，说唱≈1.3x）</string>
+    <string name="clone_speed_value">%.1fx</string>
     <string name="clone_button">克隆声音</string>
     <string name="clone_success_title">声音克隆成功！</string>
     <string name="clone_success_button">前往声音列表</string>

@@ -32,6 +32,9 @@ class CloneViewModel(
     private val _synthesisText = MutableStateFlow("")
     val synthesisText: StateFlow<String> = _synthesisText.asStateFlow()
 
+    private val _speed = MutableStateFlow(1.0f)
+    val speed: StateFlow<Float> = _speed.asStateFlow()
+
     /** Optional transcript override; blank falls back to the reference's stored transcript. */
     private val _referenceText = MutableStateFlow("")
     val referenceText: StateFlow<String> = _referenceText.asStateFlow()
@@ -80,6 +83,8 @@ class CloneViewModel(
         _synthesisText.value = text
         if (text.isNotBlank()) _error.value = null
     }
+
+    fun updateSpeed(v: Float) { _speed.value = v.coerceIn(0.5f, 2.5f) }
 
     fun updateReferenceText(text: String) {
         _referenceText.value = text
@@ -153,7 +158,7 @@ class CloneViewModel(
                     context.getExternalFilesDir("audio") ?: context.filesDir,
                     "clone_${name.replace(Regex("[^A-Za-z0-9_.-]"), "_")}_${System.currentTimeMillis()}.wav"
                 )
-                service.synthesizeWithNativeEngine(File(refPath), name, synth, ref, output) { p -> _progress.value = p }
+                service.synthesizeWithNativeEngine(File(refPath), name, synth, ref, output, speed = _speed.value) { p -> _progress.value = p }
                     .onSuccess { file ->
                         Logger.i("CloneViewModel: synthesis done file=${file.absolutePath}")
                         val pcm = com.soundimitate.local.WavCodec.read(file)
@@ -188,6 +193,7 @@ class CloneViewModel(
         _voiceName.value = ""
         _synthesisText.value = ""
         _referenceText.value = ""
+        _speed.value = 1.0f
         _error.value = null
         _currentStep.value = 0
         _isProcessing.value = false

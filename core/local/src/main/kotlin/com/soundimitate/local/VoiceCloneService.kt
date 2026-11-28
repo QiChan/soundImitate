@@ -90,6 +90,7 @@ class VoiceCloneService(private val engine: OmniVoiceEngine) {
         text: String,
         referenceText: String,
         outputPath: File,
+        speed: Float = 1.0f,
         progress: (Float) -> Unit = {}
     ): Result<File> = runCatching {
         if (!engine.isLoaded()) throw IllegalStateException("Model not loaded")
@@ -102,8 +103,10 @@ class VoiceCloneService(private val engine: OmniVoiceEngine) {
         val result = engine.cloneAudio(text, reference24k, referenceText, report = progress)
             ?: throw IllegalStateException("Native inference failed")
         Logger.i("VoiceCloneService: native inference produced ${result.size} samples")
+        val fast = WavCodec.speedUp(result, speed)
+        Logger.i("VoiceCloneService: speed=$speed -> ${fast.size} samples")
         outputPath.parentFile?.mkdirs()
-        WavCodec.write(outputPath, WavCodec.Pcm(result, 24000, 1))
+        WavCodec.write(outputPath, WavCodec.Pcm(fast, 24000, 1))
         Logger.i("VoiceCloneService: WAV written to ${outputPath.absolutePath}")
         outputPath
     }

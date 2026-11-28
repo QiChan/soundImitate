@@ -46,6 +46,7 @@ fun CloneScreen(
     val selectedReferenceId by viewModel.selectedReferenceId.collectAsState()
     val error by viewModel.error.collectAsState()
     val progress by viewModel.progress.collectAsState()
+    val speed by viewModel.speed.collectAsState()
 
     val reference = referenceVoices.find { it.id == selectedReferenceId }
     val effectiveTranscript = referenceText.ifBlank { reference?.transcript.orEmpty() }
@@ -207,6 +208,23 @@ fun CloneScreen(
                             )
                         }
                     }
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(text = stringResource(R.string.clone_speed_label), style = MaterialTheme.typography.bodySmall, color = textSecondary())
+                        Text(text = stringResource(R.string.clone_speed_value, speed), style = MaterialTheme.typography.bodySmall, color = textPrimary())
+                    }
+                    Slider(
+                        value = speed,
+                        onValueChange = { viewModel.updateSpeed(it) },
+                        valueRange = 0.5f..2.5f,
+                        steps = 19,
+                        enabled = !isProcessing,
+                        modifier = Modifier.fillMaxWidth()
+                    )
                     Spacer(modifier = Modifier.height(8.dp))
                     GlassCard(
                         modifier = Modifier.fillMaxWidth().height(56.dp),

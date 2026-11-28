@@ -57,6 +57,8 @@
     <string name="clone_reference_label">Reference: %1$s</string>
     <string name="clone_finishing">Finishing... %1$d%%</string>
     <string name="clone_synthesizing">Synthesizing... (this can take a minute on-device)</string>
+    <string name="clone_speed_label">Speed (rap ≈1.3x)</string>
+    <string name="clone_speed_value">%.1fx</string>
     <string name="clone_button">Clone Voice</string>
     <string name="clone_success_title">Voice Cloned Successfully!</string>
     <string name="clone_success_button">Go to Voices</string>
