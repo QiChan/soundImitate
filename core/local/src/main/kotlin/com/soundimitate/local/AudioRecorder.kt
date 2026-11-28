@@ -106,7 +106,8 @@ class AudioRecorder(private val context: android.content.Context) {
         if (!file.exists()) throw IllegalArgumentException("File missing: ${file.absolutePath}")
         val player = android.media.MediaPlayer()
         player.setOnCompletionListener { p -> p.release() }
-        player.setDataSource(file.absolutePath)
+        player.setOnErrorListener { p, _, _ -> p.release(); true }
+        player.setDataSource(context, android.net.Uri.fromFile(file))
         player.prepare()
         player.start()
     }
