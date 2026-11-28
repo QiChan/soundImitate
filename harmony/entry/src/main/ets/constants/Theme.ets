@@ -14,7 +14,7 @@ export const BorderDark = 'rgba(255, 255, 255, 0.18)';
 export const BorderLight = 'rgba(98, 0, 238, 0.20)';
 
 export function bg(isDark: boolean): string {
-  return isDark ? 'linear-gradient(160deg, #4A00C2 0%, #6200EE 50%, #7C4DFF 100%)' : 'linear-gradient(160deg, #EFE9FF 0%, #E4D9FF 100%)';
+  return isDark ? '#6200EE' : '#EFE9FF';
 }
 export function text(isDark: boolean): string { return isDark ? TextDark : TextLight; }
 export function textSec(isDark: boolean): string { return isDark ? TextDarkSecondary : TextLightSecondary; }

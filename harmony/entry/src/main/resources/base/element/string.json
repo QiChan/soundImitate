@@ -1,8 +1,24 @@
 {
   "string": [
-    { "name": "module_description", "value": "声音克隆" },
-    { "name": "entry_ability_description", "value": "声音克隆应用" },
-    { "name": "entry_ability_label", "value": "声音克隆" },
-    { "name": "action_main_description", "value": "主界面" }
+    {
+      "name": "module_description",
+      "value": "声音克隆"
+    },
+    {
+      "name": "entry_ability_description",
+      "value": "声音克隆应用"
+    },
+    {
+      "name": "entry_ability_label",
+      "value": "声音克隆"
+    },
+    {
+      "name": "action_main_description",
+      "value": "主界面"
+    },
+    {
+      "name": "mic_reason",
+      "value": "需要麦克风权限以便录音参考音频"
+    }
   ]
 }

@@ -34,11 +34,11 @@ export async function writeWav(path: string, samples: Float32Array, sampleRate: 
     const s = Math.max(-1, Math.min(1, samples[i]));
     view.setInt16(44 + i * 2, Math.round(s * 32767), true);
   }
-  const fd = await fileIo.open(path, fileIo.OpenMode.CREATE | fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.TRUNC);
+  const file = await fileIo.open(path, fileIo.OpenMode.CREATE | fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.TRUNC);
   try {
-    await fileIo.write(fd, bytes);
+    await fileIo.write(file.fd, bytes.buffer);
   } finally {
-    await fileIo.close(fd);
+    await fileIo.close(file);
   }
 }
 

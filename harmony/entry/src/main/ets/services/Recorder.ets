@@ -12,6 +12,7 @@ export class AudioRecorderService {
   private recordingFile: string | null = null;
   private isRecording = false;
   private callbacks: RecorderCallbacks = {};
+  private fd: number | null = null;
 
   setCallbacks(cb: RecorderCallbacks): void {
     this.callbacks = cb;
@@ -20,31 +21,30 @@ export class AudioRecorderService {
   async start(targetPath: string): Promise<void> {
     if (this.isRecording) return;
     this.recordingFile = targetPath;
-
-    // mirror the file through a temp path for AVRecorder
-    const tempPath = `${targetPath}.tmp`;
-    this.recordingFile = tempPath;
-
     try {
-      const context = (this as any).context;
+      await fileIo.mkdir(targetPath.substring(0, targetPath.lastIndexOf('/')), true);
+    } catch (_) { /* dir may exist */ }
+
+    const file = await fileIo.open(targetPath, fileIo.OpenMode.CREATE | fileIo.OpenMode.WRITE_ONLY | fileIo.OpenMode.TRUNC);
+    this.fd = file.fd;
+    try {
       const rec = await media.createAVRecorder();
       this.recorder = rec;
 
       const config: media.AVRecorderConfig = {
-        audioSourceType: media.AudioSourceType.AUDIO_SOURCE_TYPE_MICROPHONE,
-        url: `internal://recorder${tempPath}`,
+        audioSourceType: media.AudioSourceType.AUDIO_SOURCE_TYPE_MIC,
+        url: `fd://${this.fd}`,
         profile: {
           audioBitrate: 128000,
           audioChannels: 1,
           audioCodec: media.CodecMimeType.AUDIO_AAC,
-          fileFormat: media.ContainerFormatType.CFT_MP4,
+          fileFormat: media.ContainerFormatType.CFT_MPEG_4,
           audioSampleRate: 44100
         }
       };
 
-      rec.on('stateChange', (state: media.AVRecorderState, reason: media.StateChangeReason) => {
-        if (state === media.AVRecorderState.PAUSED || state === media.AVRecorderState.STARTING) return;
-        if (state === media.AVRecorderState.STOPPED) {
+      rec.on('stateChange', (state: media.AVRecorderState, _reason: media.StateChangeReason) => {
+        if (state === 'stopped' || state === 'released') {
           this.isRecording = false;
           this.callbacks.onStop?.();
         }
@@ -56,9 +56,12 @@ export class AudioRecorderService {
       this.callbacks.onStart?.();
     } catch (e) {
       this.isRecording = false;
-      const msg = e && e.message ? e.message : JSON.stringify(e);
+      const err = e as Error;
+      try { fileIo.close(file.fd); } catch (_) { }
+      this.fd = null;
+      const msg = err?.message ?? '录音失败';
       this.callbacks.onError?.(msg);
-      throw e;
+      throw err;
     }
   }
 
@@ -67,34 +70,24 @@ export class AudioRecorderService {
       throw new Error('not recording');
     }
     const rec = this.recorder;
-    await new Promise<void>((resolve, reject) => {
-      rec.stop((err?: Error) => {
-        rec.release(() => {
-          if (err) reject(err);
-          else resolve();
-        });
-      });
-    }).catch(() => {});
-
+    const finalPath = this.recordingFile;
     this.isRecording = false;
     this.recorder = null;
 
-    const finalPath = this.recordingFile;
-    if (!finalPath) throw new Error('no recording file');
+    await new Promise<void>((resolve) => {
+      rec.stop(() => {
+        rec.release(() => resolve());
+      });
+    });
 
-    // move tmp to final path
-    const real = this.recordingFile ? this.recordingFile : '';
-    // rename .tmp to the requested path
-    try {
-      const src = this.recordingFile as string;
-      const dst = `${src.slice(0, -4)}`;
-      await fileIo.rename(src, dst);
-      this.recordingFile = dst;
-      this.callbacks.onStop?.();
-      return dst;
-    } catch (e) {
-      throw new Error('cannot finalize recording file');
+    if (this.fd !== null) {
+      try { fileIo.close(this.fd); } catch (_) { }
+      this.fd = null;
     }
+
+    if (!finalPath) throw new Error('no recording file');
+    this.callbacks.onStop?.();
+    return finalPath;
   }
 
   getRecordingFile(): string | null {
@@ -103,5 +96,13 @@ export class AudioRecorderService {
 
   isRecordingActive(): boolean {
     return this.isRecording;
+  }
+
+  release(): void {
+    if (this.recorder) {
+      try { this.recorder.release(() => {}); } catch (e) { const _err = e as Error; void _err; }
+      this.recorder = null;
+    }
+    this.isRecording = false;
   }
 }

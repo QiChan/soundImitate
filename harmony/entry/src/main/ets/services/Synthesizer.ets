@@ -6,8 +6,15 @@ export interface SynthesisResult {
   sampleRate: number;
 }
 
+export interface SynthesisOptions {
+  text: string;
+  referenceName: string;
+  sampleSteps: number;
+  sampleRate?: number;
+}
+
 export class Synthesizer {
-  async synthesize(outPath: string, opts: { text: string; referenceName: string; sampleSteps: number; sampleRate?: number }): Promise<SynthesisResult> {
+  async synthesize(outPath: string, opts: SynthesisOptions): Promise<SynthesisResult> {
     // Deterministic placeholder synthesis: readable duration from length,
     // frequency derived from text+name hash so identical inputs sound identical.
     const text = opts.text ?? '';

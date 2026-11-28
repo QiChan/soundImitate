@@ -1,6 +1,20 @@
 {
   "app": {
-        "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/qurrechan/.ohos/config/default_harmony_UBMPcDUwFNinh7S1q-jb5zACmhpNN2fcaaiVd2gNd5g=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B17B62CAB1240F3CBEE1413A274042B4C7C84BD386827D86AA04FB9F0E8ABA380680241AD95A422",
+          "profile": "/Users/qurrechan/.ohos/config/default_harmony_UBMPcDUwFNinh7S1q-jb5zACmhpNN2fcaaiVd2gNd5g=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/qurrechan/.ohos/config/default_harmony_UBMPcDUwFNinh7S1q-jb5zACmhpNN2fcaaiVd2gNd5g=.p12",
+          "storePassword": "0000001B719E3C6178F11196F6B04D4CE6CC1134F35ACD8B7FDEF056F994E802E9072E78C1A750315014FB"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",
@@ -32,7 +46,9 @@
       "targets": [
         {
           "name": "default",
-          "applyToProducts": ["default"]
+          "applyToProducts": [
+            "default"
+          ]
         }
       ]
     }

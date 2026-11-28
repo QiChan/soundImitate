@@ -7,6 +7,15 @@
     "deviceTypes": ["phone"],
     "deliveryWithInstall": true,
     "installationFree": true,
+    "requestPermissions": [
+      {
+        "name": "ohos.permission.MICROPHONE",
+        "reason": "$string:mic_reason",
+        "usedScene": {
+          "abilities": ["EntryAbility"]
+        }
+      }
+    ],
     "pages": "$profile:main_pages",
     "abilities": [
       {

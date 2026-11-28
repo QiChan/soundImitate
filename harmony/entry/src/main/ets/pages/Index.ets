@@ -47,40 +47,60 @@ export struct Index {
     router.push({ url: 'pages/Record' });
   }
 
+  openClone(): void {
+    router.push({ url: 'pages/Clone' });
+  }
+
   build() {
     Stack() {
       Column({ space: 12 }) {
         Row() {
           Column() {
             Text(this.category === 'reference' ? '我的声音' : '克隆的声音')
-              .fontSize(20).fontWeight(FontWeight.Bold)
+              .fontSize(20)
+              .fontWeight(FontWeight.Bold)
               .fontColor(text(this.isDark))
             Text(this.category === 'reference' ? '我的录音' : '克隆出来的声音')
               .fontSize(11)
               .fontColor(textSec(this.isDark))
           }.alignItems(HorizontalAlign.Start)
-          Button('⚙')
-            .backgroundColor(card(this.isDark))
-            .borderRadius(10)
-            .width(40).height(40)
-            .fontColor(text(this.isDark))
-            .onClick(() => { this.openSettings(); })
+          Row({ space: 8 }) {
+            Button('记录')
+              .backgroundColor('#7C4DFF')
+              .borderRadius(14)
+              .height(40)
+              .fontColor('#FFFFFF')
+              .fontSize(16)
+              .onClick(() => { this.openRecord(); })
+            Button('设置')
+              .backgroundColor(card(this.isDark))
+              .borderRadius(14)
+              .height(40)
+              .fontColor(text(this.isDark))
+              .fontSize(16)
+              .onClick(() => { this.openSettings(); })
+          }
         }
-        .width('100%').padding({ left: 16, right: 16, top: 24, bottom: 4 })
+        .width('100%')
         .justifyContent(FlexAlign.SpaceBetween)
+        .padding({ left: 16, right: 16, top: 24, bottom: 4 })
 
         Row({ space: 8 }) {
           Button('我的声音')
             .backgroundColor(this.category === 'reference' ? '#7C4DFF' : card(this.isDark))
             .fontColor(this.category === 'reference' ? '#FFFFFF' : text(this.isDark))
-            .borderRadius(14).height(32)
+            .borderRadius(14)
+            .height(32)
             .onClick(() => { if (this.category !== 'reference') this.category = 'reference'; })
           Button('克隆的声音')
             .backgroundColor(this.category === 'cloned' ? '#7C4DFF' : card(this.isDark))
             .fontColor(this.category === 'cloned' ? '#FFFFFF' : text(this.isDark))
-            .borderRadius(14).height(32)
+            .borderRadius(14)
+            .height(32)
             .onClick(() => { if (this.category !== 'cloned') this.category = 'cloned'; })
-        }.width('100%').justifyContent(FlexAlign.Center)
+        }
+        .width('100%')
+        .justifyContent(FlexAlign.Center)
 
         TextInput({ placeholder: '搜索' })
           .type(InputType.Normal)
@@ -92,19 +112,26 @@ export struct Index {
           .placeholderColor(textSec(this.isDark))
           .padding(8)
           .onChange((value: string) => { this.query = value; })
+          .margin({ left: 16, right: 16 })
 
-        Scroll() {
-          Column({ space: 10 }) {
-            if (!this.loaded) {
-              Text('加载中…').fontColor(textSec(this.isDark)).fontSize(14).padding({ top: 48 })
-            } else if (this.filtered().length === 0) {
-              Column({ space: 6 }) {
-                Text(this.category === 'reference' ? '还没有录音' : '还没有克隆声音')
-                  .fontSize(18).fontColor(text(this.isDark)).fontWeight(FontWeight.Bold)
-                Text(this.category === 'reference' ? '点击 + 克隆一个声音' : '去录音开始克隆')
-                  .fontSize(12).fontColor(textSec(this.isDark))
-              }.width('100%').padding({ top: 64 })
-            } else {
+        if (!this.loaded) {
+          Text('加载中…').fontColor(textSec(this.isDark)).fontSize(14).layoutWeight(1).textAlign(TextAlign.Center)
+        } else if (this.filtered().length === 0) {
+          Column({ space: 6 }) {
+            Text(this.category === 'reference' ? '还没有录音' : '还没有克隆声音')
+              .fontSize(18)
+              .fontColor(text(this.isDark))
+              .fontWeight(FontWeight.Bold)
+            Text(this.category === 'reference' ? '点击＋克隆一个声音' : '去录音开始克隆')
+              .fontSize(12)
+              .fontColor(textSec(this.isDark))
+          }
+          .width('100%')
+          .layoutWeight(1)
+          .justifyContent(FlexAlign.Center)
+        } else {
+          Scroll() {
+            Column({ space: 10 }) {
               ForEach(this.filtered(), (v: VoiceEntry) => {
                 Row() {
                   Column({ space: 2 }) {
@@ -113,7 +140,8 @@ export struct Index {
                       .fontSize(11).fontColor(textSec(this.isDark))
                   }.alignItems(HorizontalAlign.Start).flexGrow(1)
                   Button('✕')
-                    .backgroundColor('transparent').fontColor(textSec(this.isDark))
+                    .backgroundColor('transparent')
+                    .fontColor(textSec(this.isDark))
                     .onClick(() => { this.deleteVoice(v); })
                 }
                 .width('100%')
@@ -121,22 +149,20 @@ export struct Index {
                 .backgroundColor(card(this.isDark))
                 .borderRadius(14)
               }, (v: VoiceEntry) => v.id)
-            }
-          }.padding({ left: 16, right: 16, top: 12, bottom: 100 })
-        }.layoutWeight(1)
+            }.padding({ left: 16, right: 16, top: 12, bottom: 100 })
+          }.layoutWeight(1)
+        }
       }
-      .width('100%').height('100%')
-
-      Button('+')
-        .position({ x: 8, y: 8 })
-        .animation({ duration: 200 })
+      .width('100%')
+      .height('100%')
+      .backgroundColor(bg(this.isDark))
+      Button('✨')
+        .width('60').height('60')
+        .backgroundColor('#7C4DFF').borderRadius('30')
         .fontSize(28).fontColor('#FFFFFF')
-        .width(56).height(56).borderRadius(28)
-        .backgroundColor('#7C4DFF')
-        .margin({ right: 24, bottom: 32 })
-        .onClick(() => { this.openRecord(); })
+        .position({ x: '88%', y: '84%' })
+        .onClick(() => { this.openClone(); })
     }
-    .backgroundColor(bg(this.isDark))
   }
 
   fmtDuration(ms: number): string {
