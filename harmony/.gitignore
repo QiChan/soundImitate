@@ -1,0 +1,8 @@
+.backup/
+.hvigor/
+entry/build/
+entry/oh_modules/
+build/
+**/.DS_Store
+node_modules/
+local.properties

@@ -1,0 +1,125 @@
+import { router } from '@kit.ArkUI';
+import { Storage } from '../services/Storage';
+import { AppContextHolder } from '../services/AppContextHolder';
+import { Synthesizer } from '../services/Synthesizer';
+import { makeId, type VoiceEntry } from '../models/VoiceEntry';
+import { bg, text, textSec, card, cardBorder, field } from '../constants/Theme';
+
+@Entry
+@Component
+export struct ClonePage {
+  @State private references: VoiceEntry[] = [];
+  @State private referenceId: string = '';
+  @State private cloneName: string = '';
+  @State private text: string = '';
+  @State private busy: boolean = false;
+  @State private progressPct: number = 0;
+  @State private errorMsg: string = '';
+  @State private successMsg: string = '';
+  @State private isDark: boolean = true;
+
+  aboutToAppear(): void {
+    this.refreshRefs();
+  }
+
+  async refreshRefs(): Promise<void> {
+    const ctx = AppContextHolder.current() as any;
+    this.references = await Storage.listByCategory(ctx, 'reference');
+    if (!this.referenceId && this.references.length) this.referenceId = this.references[0].id;
+  }
+
+  async synthesize(): Promise<void> {
+    const ctx = AppContextHolder.current() as any;
+    const ref = this.references.find((v) => v.id === this.referenceId);
+    if (!ref) { this.errorMsg = '请选择参考声音'; return; }
+    if (!this.text.trim()) { this.errorMsg = '请输入要朗读的文本'; return; }
+    if (!this.cloneName.trim()) { this.errorMsg = '请输入克隆声音的名称'; return; }
+    this.errorMsg = ''; this.successMsg = ''; this.busy = true; this.progressPct = 10;
+    try {
+      await new Promise((r) => setTimeout(r, 300));
+      this.progressPct = 35;
+      const outDir = `${ctx.filesDir}/clones`;
+      try { (await import('@ohos.file.fs')).mkdir(outDir, true); } catch (e) {}
+      const outPath = `${outDir}/clone_${Date.now()}.wav`;
+      const synth = new Synthesizer();
+      const result = await synth.synthesize(outPath, {
+        text: this.text, referenceName: ref.name, sampleSteps: 32
+      });
+      this.progressPct = 100;
+      const entry: VoiceEntry = {
+        id: makeId(),
+        name: this.cloneName.trim(),
+        category: 'cloned',
+        transcript: ref.transcript,
+        filePath: result.filePath,
+        sampleRate: result.sampleRate,
+        durationMs: result.durationMs,
+        createdAt: Date.now(),
+        speed: 1.0,
+        status: 'ready'
+      };
+      await Storage.add(ctx, entry);
+      this.successMsg = `已合成：${this.cloneName.trim()}`;
+      this.cloneName = ''; this.text = '';
+    } catch (e) {
+      this.errorMsg = e && e.message ? e.message : JSON.stringify(e);
+    } finally {
+      this.busy = false;
+    }
+  }
+
+  build() {
+    Stack() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('克隆').fontSize(22).fontWeight(FontWeight.Bold).fontColor(text(this.isDark))
+          Spacer()
+          Button('✕') { router.pop().catch(() => {}); }.backgroundColor('transparent').fontColor(text(this.isDark))
+        }.width('100%').padding({ left: 16, right: 16, top: 24 })
+
+        Text('参考声音').fontSize(13).fontColor(textSec(this.isDark))
+        Scroll() {
+          Column({ space: 8 }) {
+            ForEach(this.references, (v: VoiceEntry) => {
+              Row() {
+                Text(v.name).fontSize(14).fontColor(text(this.isDark)).flexGrow(1)
+                Text(this.referenceId === v.id ? '✓' : '').fontColor('#7C4DFF').fontWeight(FontWeight.Bold)
+              }.width('100%').padding(12).backgroundColor(card(this.isDark)).borderRadius(12)
+              .onClick(() => { this.referenceId = v.id; })
+            }, (v: VoiceEntry) => v.id)
+          }.width('100%')
+        }.height(140).width('100%')
+
+        TextInput({ text: this.cloneName, placeholder: '克隆声音名称 *' }) {
+          this.cloneName = $event.value;
+        }.width('100%').height(44).backgroundColor(field(this.isDark)).borderRadius(12)
+        .fontColor(text(this.isDark)).placeholderColor(textSec(this.isDark)).padding(8)
+
+        TextInput({ text: this.text, placeholder: '要合成的文本 *', type: InputType.Normal }) {
+          this.text = $event.value;
+        }.width('100%').height(120).backgroundColor(field(this.isDark)).borderRadius(12)
+        .fontColor(text(this.isDark)).placeholderColor(textSec(this.isDark)).padding(8)
+        .maxLines(5).textAlign(TextAlign.Start)
+
+        if (this.busy) {
+          Column({ space: 8 }) {
+            Progress({ value: this.progressPct, total: 100, type: ProgressType.Linear })
+              .width('100%').color('#7C4DFF')
+            Text(`合成中… ${this.progressPct}%`).fontSize(12).fontColor(textSec(this.isDark))
+          }.width('100%')
+        }
+        if (this.errorMsg) Text(this.errorMsg).fontSize(12).fontColor('#FF6B6B')
+        if (this.successMsg) Text(this.successMsg).fontSize(13).fontColor('#69DB7C')
+
+        Button(this.busy ? '合成中…' : '合成声音') {
+          this.synthesize();
+        }
+        .backgroundColor('#7C4DFF').width('100%').height(44).borderRadius(22)
+        .fontColor('#FFFFFF').fontWeight(FontWeight.Bold)
+        .enabled(this.references.length > 0 && !this.busy)
+      }
+      .width('100%').height('100%').padding({ left: 16, right: 16, top: 0, bottom: 24 })
+      .justifyContent(FlexAlign.Start)
+    }.backgroundColor(bg(this.isDark))
+  }
+}

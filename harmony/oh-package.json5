@@ -1,0 +1,11 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "soundImitate",
+  "version": "0.1.1",
+  "description": "SoundImitate — offline voice cloning app (HarmonyOS)",
+  "main": "",
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

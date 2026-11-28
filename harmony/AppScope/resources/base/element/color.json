@@ -1,0 +1,10 @@
+{
+  "color": [
+    { "name": "purple_deep", "value": "#6200EE" },
+    { "name": "purple_bright", "value": "#7C4DFF" },
+    { "name": "purple_dark", "value": "#4A00C2" },
+    { "name": "text_primary", "value": "#FFFFFF" },
+    { "name": "text_secondary", "value": "#CCCCCC" },
+    { "name": "start_window_background", "value": "#6200EE" }
+  ]
+}
