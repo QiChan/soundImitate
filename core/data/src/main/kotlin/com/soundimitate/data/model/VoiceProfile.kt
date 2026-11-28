@@ -18,5 +18,7 @@ data class VoiceProfile(
     /** Duration of the reference audio in seconds (0 = unknown). */
     val duration: Double = 0.0,
     /** Optional reference transcript for the recorded voice. */
-    val transcript: String = ""
+    val transcript: String = "",
+    /** Playback speed multiplier for a cloned voice (1.0 = normal). Preserved at play time. */
+    val speed: Float = 1.0f
 )

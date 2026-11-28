@@ -215,6 +215,7 @@ fun CloneScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(text = stringResource(R.string.clone_speed_label), style = MaterialTheme.typography.bodySmall, color = textSecondary())
+
                         Text(text = stringResource(R.string.clone_speed_value, speed), style = MaterialTheme.typography.bodySmall, color = textPrimary())
                     }
                     Slider(

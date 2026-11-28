@@ -193,6 +193,11 @@ fun VoiceCard(
         player = p
         try {
             p.setDataSource(ctx, android.net.Uri.fromFile(File(path)))
+            // Playback-rate speed keeps the voice pitch unchanged; the persona
+            // (slow/fast) is a playback property, not a new synthesis rate.
+            if (android.os.Build.VERSION.SDK_INT >= 30 && voice.speed != 1.0f) {
+                p.setPlaybackParams(android.media.PlaybackParams().setSpeed(voice.speed))
+            }
             p.setOnPreparedListener { it.start() }
             p.setOnCompletionListener { it.release(); if (player === it) player = null }
             p.setOnErrorListener { it, _, _ -> it.release(); if (player === it) player = null; true }

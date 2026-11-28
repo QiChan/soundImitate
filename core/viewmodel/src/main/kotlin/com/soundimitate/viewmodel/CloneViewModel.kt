@@ -158,7 +158,7 @@ class CloneViewModel(
                     context.getExternalFilesDir("audio") ?: context.filesDir,
                     "clone_${name.replace(Regex("[^A-Za-z0-9_.-]"), "_")}_${System.currentTimeMillis()}.wav"
                 )
-                service.synthesizeWithNativeEngine(File(refPath), name, synth, ref, output, speed = _speed.value) { p -> _progress.value = p }
+                service.synthesizeWithNativeEngine(File(refPath), name, synth, ref, output) { p -> _progress.value = p }
                     .onSuccess { file ->
                         Logger.i("CloneViewModel: synthesis done file=${file.absolutePath}")
                         val pcm = com.soundimitate.local.WavCodec.read(file)
@@ -168,7 +168,8 @@ class CloneViewModel(
                             category = "cloned",
                             isLocal = true,
                             sampleRate = 24000,
-                            duration = pcm?.durationSeconds ?: 0.0
+                            duration = pcm?.durationSeconds ?: 0.0,
+                            speed = _speed.value.coerceIn(0.5f, 2.5f)
                         )
                         voiceRepository.insertVoice(newVoice)
                         _isProcessing.value = false

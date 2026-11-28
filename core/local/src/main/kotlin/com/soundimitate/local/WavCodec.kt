@@ -125,27 +125,6 @@ object WavCodec {
         if (file.exists()) file.inputStream().use { read(it) } else null
 
     /**
-     * Speed-up/slow-down of mono PCM samples by the given factor (>1 = faster
-     * speech, <1 = slower). The sample rate is kept the same, so the resulting
-     * audio plays [factor]x sooner (and sounds proportionally pitched).
-     */
-    fun speedUp(samples: FloatArray, factor: Float): FloatArray {
-        if (factor <= 0.0001f || samples.isEmpty()) return samples
-        if (kotlin.math.abs(factor - 1f) < 0.001f) return samples
-        val outLen = (samples.size / factor).toInt().coerceAtLeast(1)
-        val out = FloatArray(outLen)
-        for (i in 0 until outLen) {
-            val srcPos = i * factor
-            val idx = srcPos.toInt()
-            val frac = srcPos - idx
-            val a = samples[idx.coerceIn(0, samples.size - 1)]
-            val b = samples[(idx + 1).coerceIn(0, samples.size - 1)]
-            out[i] = a + (b - a) * frac.toFloat()
-        }
-        return out
-    }
-
-    /**
      * Resample [pcm] to [targetRate] using linear interpolation.
      */
     fun resample(pcm: Pcm, targetRate: Int): Pcm {
