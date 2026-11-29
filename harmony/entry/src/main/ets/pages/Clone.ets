@@ -128,6 +128,7 @@ export struct ClonePage {
         .enabled(this.references.length > 0 && !this.busy)
       }
       .width('100%').height('100%').padding({ left: 16, right: 16, top: 0, bottom: 24 })
+      .backgroundColor(bg(this.isDark))
       .justifyContent(FlexAlign.Start)
   }
 }

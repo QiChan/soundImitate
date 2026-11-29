@@ -161,5 +161,6 @@ export struct RecordPage {
 
       }
       .width('100%').height('100%').justifyContent(FlexAlign.Start).padding({ left: 16, right: 16 })
+      .backgroundColor(bg(this.isDark))
   }
 }

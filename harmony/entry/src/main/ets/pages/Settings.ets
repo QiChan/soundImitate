@@ -46,7 +46,8 @@ export struct SettingsPage {
   }
 
   build() {
-    Column({ space: 20 }) {
+    Scroll() {
+      Column({ space: 20 }) {
         Row() {
           Button('←').onClick(() => { router.back(); }).backgroundColor('transparent').fontColor(text(this.isDark))
           Text(this.tr('设置', 'Settings')).fontSize(22).fontWeight(FontWeight.Bold).fontColor(text(this.isDark)).flexGrow(1).textAlign(TextAlign.Center)
@@ -111,6 +112,11 @@ export struct SettingsPage {
             .width('100%').height(40).backgroundColor('#7C4DFF').fontColor('#FFFFFF').borderRadius(20)
         }.width('100%').padding(14).backgroundColor(card(this.isDark)).borderRadius(16)
 
-      }.width('100%').height('100%').padding({ left: 16, right: 16 }).justifyContent(FlexAlign.Start)
+      }
+    }
+    .width('100%')
+    .height('100%')
+    .backgroundColor(bg(this.isDark))
+    .padding({ left: 16, right: 16 })
   }
 }
