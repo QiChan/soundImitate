@@ -196,9 +196,9 @@ export struct Index {
       .backgroundColor(bg(this.theme.isDark))
       Button('🎙️')
         .width(56).height(56)
-        .backgroundColor('#7C4DFF').borderRadius(28)
-        .fontSize(24).fontColor('#FFFFFF')
-        .position({ x: '85%', y: '85%' })
+        .backgroundColor('transparent')
+        .fontSize(30).fontColor('#7C4DFF')
+        .position({ x: '60%', y: '89%' })
         .onClick(() => { this.openClone(); })
     }.width('100%').height('100%')
   }
