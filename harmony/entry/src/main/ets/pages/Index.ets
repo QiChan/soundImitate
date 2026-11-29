@@ -1,6 +1,9 @@
 import { router } from '@kit.ArkUI';
 import { Context } from '@kit.AbilityKit';
 import { Storage } from '../services/Storage';
+import { Prefs, AppPrefs } from '../services/Prefs';
+import { t } from '../services/I18n';
+import { AudioPlayerService } from '../services/Player';
 import { AppContextHolder } from '../services/AppContextHolder';
 import type { VoiceEntry } from '../models/VoiceEntry';
 import { bg, text, textSec, card } from '../constants/Theme';
@@ -13,13 +16,18 @@ export struct Index {
   @State private category: 'reference' | 'cloned' = 'reference';
   @State private isDark: boolean = true;
   @State private loaded: boolean = false;
+  @State private playingPath: string = '';
+  @State private playError: string = '';
 
   aboutToAppear(): void {
     this.refresh();
   }
 
   async refresh(): Promise<void> {
-    this.voices = await Storage.load(this.ctx());
+    const ctx = AppContextHolder.current();
+    const prefs = await Prefs.load(ctx);
+    this.isDark = prefs.isDark;
+    this.voices = await Storage.load(ctx);
     this.loaded = true;
   }
 
@@ -39,6 +47,26 @@ export struct Index {
     Storage.remove(this.ctx(), v.id).then(() => this.refresh());
   }
 
+  private async togglePlay(v: VoiceEntry): Promise<void> {
+    const player = AudioPlayerService.instance();
+    if (player.isPlayingPath(v.filePath)) {
+      await player.stop();
+      this.playingPath = '';
+      return;
+    }
+    this.playError = '';
+    this.playingPath = v.filePath;
+    try {
+      await player.play(v.filePath, v.speed && v.speed > 0 ? v.speed : 1.0);
+    } catch (e) {
+      this.playingPath = '';
+      this.playError = e instanceof Error ? e.message : String(e);
+      return;
+    }
+    // stop indicator when playback actually ends
+    setTimeout(() => { if (this.playingPath === v.filePath) this.playingPath = ''; }, v.durationMs + 200);
+  }
+
   openSettings(): void {
     router.push({ url: 'pages/Settings' });
   }
@@ -56,23 +84,23 @@ export struct Index {
       Column({ space: 12 }) {
         Row() {
           Column() {
-            Text(this.category === 'reference' ? '我的声音' : '克隆的声音')
+            Text(this.category === 'reference' ? t('我的声音', 'My Voices') : t('克隆的声音', 'Cloned Voices'))
               .fontSize(20)
               .fontWeight(FontWeight.Bold)
               .fontColor(text(this.isDark))
-            Text(this.category === 'reference' ? '我的录音' : '克隆出来的声音')
+            Text(this.category === 'reference' ? t('我的录音', 'My recordings') : t('克隆出来的声音', 'Cloned voices'))
               .fontSize(11)
               .fontColor(textSec(this.isDark))
           }.alignItems(HorizontalAlign.Start)
           Row({ space: 8 }) {
-            Button('记录')
+            Button(t('记录', 'Record'))
               .backgroundColor('#7C4DFF')
               .borderRadius(14)
               .height(40)
               .fontColor('#FFFFFF')
               .fontSize(16)
               .onClick(() => { this.openRecord(); })
-            Button('设置')
+            Button(t('设置', 'Settings'))
               .backgroundColor(card(this.isDark))
               .borderRadius(14)
               .height(40)
@@ -83,16 +111,16 @@ export struct Index {
         }
         .width('100%')
         .justifyContent(FlexAlign.SpaceBetween)
-        .padding({ left: 16, right: 16, top: 24, bottom: 4 })
+        .padding({ top: 24, bottom: 4 })
 
         Row({ space: 8 }) {
-          Button('我的声音')
+          Button(t('我的声音', 'My Voices'))
             .backgroundColor(this.category === 'reference' ? '#7C4DFF' : card(this.isDark))
             .fontColor(this.category === 'reference' ? '#FFFFFF' : text(this.isDark))
             .borderRadius(14)
             .height(32)
             .onClick(() => { if (this.category !== 'reference') this.category = 'reference'; })
-          Button('克隆的声音')
+          Button(t('克隆的声音', 'Cloned'))
             .backgroundColor(this.category === 'cloned' ? '#7C4DFF' : card(this.isDark))
             .fontColor(this.category === 'cloned' ? '#FFFFFF' : text(this.isDark))
             .borderRadius(14)
@@ -102,7 +130,7 @@ export struct Index {
         .width('100%')
         .justifyContent(FlexAlign.Center)
 
-        TextInput({ placeholder: '搜索' })
+        TextInput({ placeholder: t('搜索', 'Search') })
           .type(InputType.Normal)
           .width('100%')
           .height(44)
@@ -112,17 +140,22 @@ export struct Index {
           .placeholderColor(textSec(this.isDark))
           .padding(8)
           .onChange((value: string) => { this.query = value; })
-          .margin({ left: 16, right: 16 })
+
+        if (this.playError) {
+          Text(this.playError)
+            .fontSize(11)
+            .fontColor('#FFCDD2')
+        }
 
         if (!this.loaded) {
-          Text('加载中…').fontColor(textSec(this.isDark)).fontSize(14).layoutWeight(1).textAlign(TextAlign.Center)
+          Text(t('加载中…', 'Loading…')).fontColor(textSec(this.isDark)).fontSize(14).layoutWeight(1).textAlign(TextAlign.Center)
         } else if (this.filtered().length === 0) {
           Column({ space: 6 }) {
-            Text(this.category === 'reference' ? '还没有录音' : '还没有克隆声音')
+            Text(this.category === 'reference' ? t('还没有录音', 'No recordings yet') : t('还没有克隆声音', 'No clones yet'))
               .fontSize(18)
               .fontColor(text(this.isDark))
               .fontWeight(FontWeight.Bold)
-            Text(this.category === 'reference' ? '点击＋克隆一个声音' : '去录音开始克隆')
+            Text(this.category === 'reference' ? t('点击＋克隆一个声音', 'Tap + to clone a voice') : t('去录音开始克隆', 'Record first, then clone'))
               .fontSize(12)
               .fontColor(textSec(this.isDark))
           }
@@ -139,6 +172,14 @@ export struct Index {
                     Text(this.fmtDuration(v.durationMs) + ' · ' + v.sampleRate + ' Hz')
                       .fontSize(11).fontColor(textSec(this.isDark))
                   }.alignItems(HorizontalAlign.Start).flexGrow(1)
+                  Button(this.playingPath === v.filePath ? t('⏸', '⏸') : t('▶', '▶'))
+                    .backgroundColor('#7C4DFF')
+                    .borderRadius(20)
+                    .height(36)
+                    .width(60)
+                    .fontColor('#FFFFFF')
+                    .fontSize(16)
+                    .onClick(() => { this.togglePlay(v); })
                   Button('✕')
                     .backgroundColor('transparent')
                     .fontColor(textSec(this.isDark))
@@ -149,20 +190,19 @@ export struct Index {
                 .backgroundColor(card(this.isDark))
                 .borderRadius(14)
               }, (v: VoiceEntry) => v.id)
-            }.padding({ left: 16, right: 16, top: 12, bottom: 100 })
+            }.padding({ top: 12, bottom: 120 })
           }.layoutWeight(1)
         }
       }
-      .width('100%')
-      .height('100%')
+      .padding({ left: 16, right: 16 })
       .backgroundColor(bg(this.isDark))
       Button('✨')
-        .width('60').height('60')
-        .backgroundColor('#7C4DFF').borderRadius('30')
-        .fontSize(28).fontColor('#FFFFFF')
-        .position({ x: '88%', y: '84%' })
+        .width(56).height(56)
+        .backgroundColor('#7C4DFF').borderRadius(28)
+        .fontSize(24).fontColor('#FFFFFF')
+        .position({ x: '74%', y: '82%' })
         .onClick(() => { this.openClone(); })
-    }
+    }.width('100%').height('100%')
   }
 
   fmtDuration(ms: number): string {

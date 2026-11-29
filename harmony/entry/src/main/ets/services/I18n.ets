@@ -1,20 +1,21 @@
+import { Prefs } from './Prefs';
+
 export type Lang = 'zh' | 'en';
 
 export const DEFAULT_LANG: Lang = 'zh';
-let currentLang: Lang = DEFAULT_LANG;
 
 export function isZh(): boolean {
-  return currentLang === 'zh';
-}
-
-export function setLang(lang: Lang): void {
-  currentLang = lang;
+  return Prefs.get().lang === 'zh';
 }
 
 export function getLang(): Lang {
-  return currentLang;
+  return Prefs.get().lang;
+}
+
+export function setLang(lang: Lang): void {
+  Prefs.setLang(lang);
 }
 
 export function t(zh: string, en: string): string {
-  return currentLang === 'zh' ? zh : en;
+  return Prefs.get().lang === 'zh' ? zh : en;
 }

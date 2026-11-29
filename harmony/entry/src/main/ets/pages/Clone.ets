@@ -5,6 +5,8 @@ import { AppContextHolder } from '../services/AppContextHolder';
 import { Synthesizer, type SynthesisOptions } from '../services/Synthesizer';
 import { makeId, type VoiceEntry } from '../models/VoiceEntry';
 import { bg, text, textSec, card, cardBorder, field } from '../constants/Theme';
+import { Prefs } from '../services/Prefs';
+import { t } from '../services/I18n';
 
 @Entry
 @Component
@@ -20,7 +22,13 @@ export struct ClonePage {
   @State private isDark: boolean = true;
 
   aboutToAppear(): void {
+    this.loadPrefs();
     this.refreshRefs();
+  }
+
+  async loadPrefs(): Promise<void> {
+    const p = await Prefs.load(AppContextHolder.current());
+    this.isDark = p.isDark;
   }
 
   async refreshRefs(): Promise<void> {
@@ -32,9 +40,9 @@ export struct ClonePage {
   async synthesize(): Promise<void> {
     const ctx = AppContextHolder.current();
     const ref = this.references.find((v) => v.id === this.referenceId);
-    if (!ref) { this.errorMsg = '请选择参考声音'; return; }
-    if (!this.text.trim()) { this.errorMsg = '请输入要朗读的文本'; return; }
-    if (!this.cloneName.trim()) { this.errorMsg = '请输入克隆声音的名称'; return; }
+    if (!ref) { this.errorMsg = t('请选择参考声音', 'Select a reference voice'); return; }
+    if (!this.text.trim()) { this.errorMsg = t('请输入要朗读的文本', 'Enter text to synthesize'); return; }
+    if (!this.cloneName.trim()) { this.errorMsg = t('请输入克隆声音的名称', 'Enter a name for the cloned voice'); return; }
     this.errorMsg = ''; this.successMsg = ''; this.busy = true; this.progressPct = 10;
     try {
       await new Promise<void>((r) => setTimeout(r, 300));
@@ -62,7 +70,7 @@ export struct ClonePage {
         status: 'ready'
       };
       await Storage.add(ctx, entry);
-      this.successMsg = `已合成：${this.cloneName.trim()}`;
+      this.successMsg = t(`已合成：${this.cloneName.trim()}`, `Synthesized: ${this.cloneName.trim()}`);
       this.cloneName = ''; this.text = '';
     } catch (e) {
       this.errorMsg = e && e.message ? e.message : JSON.stringify(e);
@@ -72,14 +80,13 @@ export struct ClonePage {
   }
 
   build() {
-    Stack() {
-      Column({ space: 12 }) {
+    Column({ space: 12 }) {
         Row() {
-          Text('克隆').fontSize(22).fontWeight(FontWeight.Bold).fontColor(text(this.isDark)).layoutWeight(1)
+          Text(t('克隆', 'Clone')).fontSize(22).fontWeight(FontWeight.Bold).fontColor(text(this.isDark)).layoutWeight(1)
           Button('✕').onClick(() => { router.back(); }).backgroundColor('transparent').fontColor(text(this.isDark))
         }.width('100%').padding({ left: 16, right: 16, top: 24 })
 
-        Text('参考声音').fontSize(13).fontColor(textSec(this.isDark))
+        Text(t('参考声音', 'Reference voice')).fontSize(13).fontColor(textSec(this.isDark))
         Scroll() {
           Column({ space: 8 }) {
             ForEach(this.references, (v: VoiceEntry) => {
@@ -92,12 +99,12 @@ export struct ClonePage {
           }.width('100%')
         }.height(140).width('100%')
 
-        TextInput({ placeholder: '克隆声音名称 *' })
+        TextInput({ placeholder: t('克隆声音名称 *', 'Cloned voice name *') })
           .onChange((value: string) => { this.cloneName = value; })
           .width('100%').height(44).backgroundColor(field(this.isDark)).borderRadius(12)
           .fontColor(text(this.isDark)).placeholderColor(textSec(this.isDark)).padding(8)
 
-        TextInput({ placeholder: '要合成的文本 *' })
+        TextInput({ placeholder: t('要合成的文本 *', 'Text to synthesize *') })
           .onChange((value: string) => { this.text = value; })
           .width('100%').height(120).backgroundColor(field(this.isDark)).borderRadius(12)
           .fontColor(text(this.isDark)).placeholderColor(textSec(this.isDark)).padding(8)
@@ -107,13 +114,13 @@ export struct ClonePage {
           Column({ space: 8 }) {
             Progress({ value: this.progressPct, total: 100, type: ProgressType.Linear })
               .width('100%').color('#7C4DFF')
-            Text(`合成中… ${this.progressPct}%`).fontSize(12).fontColor(textSec(this.isDark))
+            Text(t(`合成中… ${this.progressPct}%`, `Synthesizing… ${this.progressPct}%`)).fontSize(12).fontColor(textSec(this.isDark))
           }.width('100%')
         }
         if (this.errorMsg) Text(this.errorMsg).fontSize(12).fontColor('#FF6B6B')
         if (this.successMsg) Text(this.successMsg).fontSize(13).fontColor('#69DB7C')
 
-        Button(this.busy ? '合成中…' : '合成声音').onClick(() => {
+        Button(this.busy ? t('合成中…', 'Synthesizing…') : t('合成声音', 'Synthesize voice')).onClick(() => {
           this.synthesize();
         })
         .backgroundColor('#7C4DFF').width('100%').height(44).borderRadius(22)
@@ -122,6 +129,5 @@ export struct ClonePage {
       }
       .width('100%').height('100%').padding({ left: 16, right: 16, top: 0, bottom: 24 })
       .justifyContent(FlexAlign.Start)
-    }.backgroundColor(bg(this.isDark))
   }
 }

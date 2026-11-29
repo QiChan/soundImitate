@@ -1,10 +1,12 @@
 import { router } from '@kit.ArkUI';
 import abilityAccessCtrl, { Context as AtContext, PermissionRequestResult } from '@ohos.abilityAccessCtrl';
 import { Storage } from '../services/Storage';
-import { AppContextHolder } from '../services/AppContextHolder';
 import { AudioRecorderService } from '../services/Recorder';
 import { makeId, type VoiceEntry } from '../models/VoiceEntry';
 import { bg, text, textSec, card, cardBorder, field } from '../constants/Theme';
+import { Prefs } from '../services/Prefs';
+import { AppContextHolder } from '../services/AppContextHolder';
+import { t } from '../services/I18n';
 
 @Entry
 @Component
@@ -20,6 +22,15 @@ export struct RecordPage {
   private recorder = new AudioRecorderService();
   private timer: number | null = null;
 
+  aboutToAppear(): void {
+    this.loadPrefs();
+  }
+
+  async loadPrefs(): Promise<void> {
+    const p = await Prefs.load(AppContextHolder.current());
+    this.isDark = p.isDark;
+  }
+
   startRecording(): void {
     if (this.isRecording) return;
     const ctx = AppContextHolder.current();
@@ -30,12 +41,12 @@ export struct RecordPage {
     const atManager = abilityAccessCtrl.createAtManager() as AtManagerLike;
     atManager.requestPermissionsFromUser(ctx as AtContext, ['ohos.permission.MICROPHONE']).then((result: PermissionRequestResult) => {
       if (result.authResults.length && result.authResults[0] !== 0) {
-        this.errorMsg = '需要麦克风权限';
+        this.errorMsg = t('需要麦克风权限', 'Microphone permission required');
         return;
       }
       this.beginRecord(filePath);
     }).catch(() => {
-      this.errorMsg = '权限请求失败';
+      this.errorMsg = t('权限请求失败', 'Permission request failed');
     });
   }
 
@@ -59,7 +70,7 @@ export struct RecordPage {
     });
     this.recorder.start(filePath).catch((e: Error) => {
       this.isRecording = false;
-      this.errorMsg = (e as Error)?.message ?? '录音失败';
+      this.errorMsg = (e as Error)?.message ?? t('录音失败', 'Recording failed');
       this.stopTicker();
     });
   }
@@ -73,7 +84,7 @@ export struct RecordPage {
       const ctx = AppContextHolder.current();
       const entry: VoiceEntry = {
         id: makeId(),
-        name: this.name.trim() || '未命名录音',
+        name: this.name.trim() || t('未命名录音', 'Untitled recording'),
         category: 'reference',
         transcript: this.transcript.trim(),
         filePath: finalPath,
@@ -85,10 +96,10 @@ export struct RecordPage {
       Storage.add(ctx, entry).then(() => {
         router.back();
       }).catch((_e: Error) => {
-        this.errorMsg = '保存失败';
+        this.errorMsg = t('保存失败', 'Save failed');
       });
     }).catch((_e: Error) => {
-      this.errorMsg = '停止录音失败';
+      this.errorMsg = t('停止录音失败', 'Stop failed');
     });
   }
 
@@ -115,19 +126,18 @@ export struct RecordPage {
   }
 
   build() {
-    Stack() {
-      Column({ space: 16 }) {
+    Column({ space: 16 }) {
         Row() {
-          Text('录音').fontSize(22).fontWeight(FontWeight.Bold).fontColor(text(this.isDark)).layoutWeight(1)
+          Text(t('录音', 'Record')).fontSize(22).fontWeight(FontWeight.Bold).fontColor(text(this.isDark)).layoutWeight(1)
           Button('✕').onClick(() => { router.back(); }).backgroundColor('transparent').fontColor(text(this.isDark))
         }.width('100%').padding({ left: 16, right: 16, top: 24 })
 
-        TextInput({ placeholder: '录音名称 *' })
+        TextInput({ placeholder: t('录音名称 *', 'Recording name *') })
           .onChange((value: string) => { this.name = value; })
           .width('100%').height(48).backgroundColor(field(this.isDark)).borderRadius(12)
           .fontColor(text(this.isDark)).placeholderColor(textSec(this.isDark)).padding(8)
 
-        TextInput({ placeholder: '录音转录（必填）' })
+        TextInput({ placeholder: t('录音转录（必填）', 'Transcript (required)') })
           .onChange((value: string) => { this.transcript = value; })
           .width('100%').height(110).backgroundColor(field(this.isDark)).borderRadius(12)
           .fontColor(text(this.isDark)).placeholderColor(textSec(this.isDark)).padding(8)
@@ -141,7 +151,7 @@ export struct RecordPage {
         }.width('100%').padding(8).margin({ top: 12 })
 
         Row() {
-          Button(this.isRecording ? '停止' : '开始录音').onClick(() => {
+          Button(this.isRecording ? t('停止', 'Stop') : t('开始录音', 'Start recording')).onClick(() => {
             if (this.isRecording) this.stopRecording();
             else this.startRecording();
           })
@@ -151,6 +161,5 @@ export struct RecordPage {
 
       }
       .width('100%').height('100%').justifyContent(FlexAlign.Start).padding({ left: 16, right: 16 })
-    }.backgroundColor(bg(this.isDark))
   }
 }
